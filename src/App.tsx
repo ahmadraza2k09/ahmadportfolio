@@ -309,7 +309,7 @@ export default function App() {
           <p className={small}>Founder · Digital commerce</p>
           <h3 className={`${display} mt-3 text-[length:clamp(32px,5vw,60px)]`}>Ahmad Mart</h3>
           <p className="mt-4 max-w-[65ch]">A zero-commission online marketplace in Pakistan. Small and independent sellers reach online customers with no commissions and no listing fees.</p>
-          <div className="my-5 grid gap-3 sm:my-7 sm:grid-cols-3 sm:gap-4">
+          <div className="my-5 grid gap-3 sm:my-7 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
             {[['11', 'sellers in the first 2.5 months'], ['PKR 585K', 'catalogue value, early period'], ['0', 'commission']].map(([value, text]) => <Stat key={value} compact tone="paper" value={value}>{text}</Stat>)}
           </div>
           <p className={small}>Catalogue value is not the same as sales revenue.</p>
