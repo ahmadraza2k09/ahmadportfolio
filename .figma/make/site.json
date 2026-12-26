@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explore Muhammad Ahmad Raza’s portfolio of youth leadership, education, digital projects, ventures, service, awards, and writing.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
