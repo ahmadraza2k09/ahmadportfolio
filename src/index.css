@@ -1,9 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+  --color-paper: #F9F8F4;
+  --color-ink: #18181A;
+  --color-blue: #2463E9;
+  --color-coral: #FD5934;
+  --color-amber: #F39D0A;
+  --color-green: #0FB881;
+  --color-photo: #E7E6E1;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1600px;
+}
+
+@keyframes reveal {
+  from { opacity: .78; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: clamp(16px, calc(15px + .22vw), 18px);
+    line-height: 1.55;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
