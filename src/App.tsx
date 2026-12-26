@@ -149,14 +149,8 @@ function Navigation() {
         <nav id="portfolio-navigation" aria-label="Portfolio" className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] grid-cols-2 gap-1 overflow-auto border-b border-ink bg-paper px-5 py-3 sm:px-8 lg:static lg:flex lg:max-h-none lg:items-center lg:gap-0 lg:overflow-visible lg:border-0 lg:p-0`}>
           {navigation.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`flex min-h-11 items-center rounded-full px-3 text-sm font-medium hover:bg-amber lg:px-[9px] xl:px-3 ${active === id ? 'bg-amber' : ''}`} onClick={event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-            event.preventDefault()
             setOpen(false)
-            if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
-            requestAnimationFrame(() => {
-              const target = document.getElementById(id)
-              target?.scrollIntoView()
-              target?.focus({ preventScroll: true })
-            })
+            document.getElementById(id)?.focus({ preventScroll: true })
           }}>{label}</a>)}
         </nav>
       </div>
