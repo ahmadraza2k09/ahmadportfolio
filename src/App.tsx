@@ -17,7 +17,7 @@ const grid = 'grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-6 sm:gap-4 md:grid-col
 const half = 'sm:col-span-3 md:col-span-6'
 const third = 'sm:col-span-3 md:col-span-4'
 const full = 'sm:col-span-6 md:col-span-12'
-const cardTitle = 'text-[length:clamp(20px,calc(16px+1vw),28px)] leading-[1.2] font-bold'
+const cardTitle = 'wrap-anywhere text-[length:clamp(20px,calc(16px+1vw),28px)] leading-[1.2] font-bold'
 const display = 'font-bold leading-[1.05] tracking-[-.01em]'
 const small = 'text-[length:clamp(13px,calc(12.5px+.15vw),14px)] font-medium'
 const statText = `${display} text-[length:clamp(44px,calc(30px+3vw),72px)]`
@@ -96,8 +96,8 @@ const timeline = [
   ['amber', '$750 funded project', 'Team Contributor, Fuel the Future', 'U.S.-supported digital literacy and financial independence project.', 'Helped with communication, graphic design, budget support and digital coordination. Project reported 100+ direct participants, 500+ indirect reach and 30 people trained. I was a team contributor, not the project lead.'],
 ] as const
 
-// Set an image URL, or import a local asset and use it as a value here.
-const photos: Record<string, string> = {}
+// Set the src and alt for a photo ID when its real image is ready.
+const photos: Record<string, { src: string; alt: string }> = {}
 
 function Icon({ name, className = '' }: { name: string; className?: string }) {
   const paths: Record<string, ReactNode> = {
@@ -122,7 +122,7 @@ function Navigation() {
     const update = () => {
       let current = ''
       for (const [id] of navigation) {
-        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 130) current = id
+        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 190) current = id
       }
       if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) current = 'contact'
       setActive(current)
@@ -148,14 +148,15 @@ function Navigation() {
         </button>
         <nav id="portfolio-navigation" aria-label="Portfolio" className={`${open ? 'grid' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] grid-cols-2 gap-1 overflow-auto border-b border-ink bg-paper px-5 py-3 sm:px-8 lg:static lg:flex lg:max-h-none lg:items-center lg:gap-0 lg:overflow-visible lg:border-0 lg:p-0`}>
           {navigation.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`flex min-h-11 items-center rounded-full px-3 text-sm font-medium hover:bg-amber lg:px-[9px] xl:px-3 ${active === id ? 'bg-amber' : ''}`} onClick={event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
             setOpen(false)
-            if (open) {
-              event.preventDefault()
-              window.history.pushState(null, '', `#${id}`)
+            if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
+            requestAnimationFrame(() => {
               const target = document.getElementById(id)
-              target?.focus({ preventScroll: true })
               target?.scrollIntoView()
-            }
+              target?.focus({ preventScroll: true })
+            })
           }}>{label}</a>)}
         </nav>
       </div>
@@ -193,11 +194,11 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 }
 
 function Photo({ id, label, className = '' }: { id: string; label: string; className?: string }) {
-  const src = photos[id]
+  const image = photos[id]
   const [failed, setFailed] = useState<string>()
   return <figure className={`relative grid min-w-0 place-items-center overflow-hidden border border-ink bg-photo text-center ${radius} ${className}`}>
-    {src && failed !== src
-      ? <img src={src} alt={label.replace(/^\[ADD | HERE\]$/g, '').toLowerCase()} loading={id === 'portrait' ? 'eager' : 'lazy'} onError={() => setFailed(src)} className="absolute inset-0 size-full object-cover" />
+    {image && failed !== image.src
+      ? <img src={image.src} alt={image.alt} loading={id === 'portrait' ? 'eager' : 'lazy'} onError={() => setFailed(image.src)} className="absolute inset-0 size-full object-cover" />
       : <figcaption className={`${small} max-w-[34ch] px-4 py-5`}>{label}</figcaption>}
   </figure>
 }
@@ -250,7 +251,7 @@ export default function App() {
           <p className={`${display} mt-4 max-w-[29ch] text-[length:clamp(26px,4vw,52px)]`}>Make access easier. Make knowledge useful. Build things people can actually use.</p>
         </Card>
         <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 md:grid-cols-4">
-          {([['coral', '2,000+', 'young people reached through YAN'], ['amber', '70+', 'free one-to-one guidance sessions'], ['green', '30+', 'free websites through Digitizing for All'], ['white', '4', 'digital management systems provided']] as const).map(([tone, value, text]) => <Stat key={value} value={value} tone={tone} className="[&_p:first-child]:max-sm:text-[length:clamp(32px,9vw,44px)]">{text}</Stat>)}
+          {([['coral', '2,000+', 'young people reached through YAN'], ['amber', '70+', 'free one-to-one guidance sessions'], ['green', '30+', 'free websites through Digitizing for All'], ['white', '4', 'digital management systems provided']] as const).map(([tone, value, text]) => <Stat key={value} value={value} tone={tone} className="[container-type:inline-size] [&_p:first-child]:text-[length:clamp(32px,28cqi,72px)]">{text}</Stat>)}
         </div>
         <ul className="flex flex-wrap gap-2 py-2">
           {['Youth development and education access', 'Product design and web development', 'Small-business support', 'Community awareness'].map(item => <li key={item} className={pill}>{item}</li>)}
